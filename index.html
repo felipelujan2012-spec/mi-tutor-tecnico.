@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mi Tutor Técnico - 1° a 6° Año</title>
+  <style>
+    /* =========================================
+       VARIABLES GLOBALES (Cambiás acá y cambia todo)
+       ========================================= */
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #0f172a;
+      --texto: #f8fafc;
+      --texto-suave: #94a3b8;
+      --acento: #38bdf8;
+      --acento-ia: #a855f7;
+      --bien: #22c55e;
+      --mal: #ef4444;
+      --radio: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+
+    body {
+      background: var(--bg);
+      color: var(--texto);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 20px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 780px;
+      background: var(--card);
+      border-radius: var(--radio);
+      padding: 24px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+      margin-top: 12px;
+    }
+
+    h1 { font-size: 1.7rem; margin-bottom: 6px; text-align: center; }
+    .sub { color: var(--texto-suave); text-align: center; margin-bottom: 20px; font-size: 0.95rem; }
+
+    .selector-anios {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .btn-anio {
+      background: var(--card-2);
+      color: var(--texto);
+      border: 2px solid #334155;
+      border-radius: 999px;
+      padding: 8px 16px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: 0.15s;
+    }
+
+    .btn-anio.activo, .btn-anio:hover {
+      border-color: var(--acento);
+      background: rgba(56, 189, 248, 0.18);
+      color: var(--acento);
+    }
+
+    .grid-materias {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+    }
+
+    .btn-materia {
+      background: var(--card-2);
+      color: var(--texto);
+      border: 2px solid transparent;
+      border-radius: var(--radio);
+      padding: 16px 12px;
+      cursor: pointer;
+      font-size: 0.98rem;
+      font-weight: 600;
+      transition: transform 0.15s, border-color 0.15s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      text-align: center;
+    }
+
+    .btn-materia:hover { transform: translateY(-3px); border-color: var(--acento); }
+    .icono { font-size: 1.6rem; }
+
+    .oculto { display: none !important; }
+
+    .barra-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      font-size: 0.9rem;
+      color: var(--texto-suave);
+    }
+
+    .btn-volver {
+      background: transparent;
+      color: var(--acento);
+      border: 1px solid var(--acento);
+      border-radius: 8px;
+      padding: 6px 12px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .pregunta-box {
+      background: var(--card-2);
+      padding: 20px;
+      border-radius: var(--radio);
+      margin-bottom: 14px;
+      font-size: 1.12rem;
+      line-height: 1.45;
+      text-align: center;
+    }
+
+    .opciones { display: grid; gap: 10px; }
+
+    .btn-opcion {
+      background: #334155;
+      color: var(--texto);
+      border: 2px solid transparent;
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 0.98rem;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.15s;
+    }
+
+    .btn-opcion:hover:not(:disabled) { background: #475569; }
+    .btn-opcion.correcta { background: rgba(34, 197, 94, 0.25); border-color: var(--bien); }
+    .btn-opcion.incorrecta { background: rgba(239, 68, 68, 0.25); border-color: var(--mal); }
+
+    .feedback {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--card-2);
+      color: var(--texto-suave);
+      font-size: 0.95rem;
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    .acciones {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-siguiente, .btn-ia {
+      flex: 1;
+      min-width: 160px;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      cursor: pointer;
+    }
+
+    .btn-siguiente { background: var(--acento); color: #0f172a; }
+    .btn-ia { background: var(--acento-ia); color: #fff; }
+
+    /* PANEL DEL TUTOR IA */
+    .panel-ia {
+      margin-top: 20px;
+      background: var(--card-2);
+      border: 1px solid #334155;
+      border-radius: var(--radio);
+      padding: 16px;
+    }
